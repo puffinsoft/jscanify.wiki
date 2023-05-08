@@ -147,3 +147,5 @@ scanner.loadOpenCV(function(cv){
 })
 ```
 Do note, however, that the loading operation can take some time. This is normal.
+
+More example uses can be seen in the test script. For instance, to write the result canvas to a file, see [this line](https://github.com/ColonelParrot/jscanify/blob/master/test/tests.js#L45).
