@@ -121,3 +121,29 @@ By default the piece of paper is automatically detected and extracted. However, 
 Gets the corner points of the contour extracted with `findPaperContour`.
 
 **Returns**: object containing corner points compliant with `extractPaper`'s `cornerPoints` spec (see above).
+
+
+## Use on NodeJS
+
+NodeJS does not have elements like `HTMLCanvasElement` or `HTMLImageElement`. As such, we simulate this with the [`canvas` package](https://www.npmjs.com/package/canvas).
+
+To read an image from a path, you should use the `loadImage` method from the `canvas` library:
+
+```js
+import { loadImage } from 'canvas';
+
+loadImage(path_to_image).then((image) => {
+   scanner.extractPaper(image, width, height, (extracted) => {}) //...
+   const highlighted = scanner.highlightPaper(image) //...
+})
+```
+
+In addition, OpenCV must be loaded before any method is called. jscanify handles this natively. You must call `loadOpenCV`:
+
+```js
+const scanner = new jscanify()
+scanner.loadOpenCV(function(cv){
+    scanner.extractPaper() //...
+})
+```
+Do note, however, that the loading operation can take some time. This is normal.
