@@ -138,7 +138,7 @@ loadImage(path_to_image).then((image) => {
 })
 ```
 
-In addition, OpenCV must be loaded before any method is called. jscanify handles this natively. You must call `loadOpenCV`:
+**WATCH OUT!!!** You will come across multiple confusing errors if you forget this: OpenCV must be loaded before any method is called. jscanify handles this natively. You must call `loadOpenCV`:
 
 ```js
 const scanner = new jscanify()
