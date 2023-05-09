@@ -125,7 +125,7 @@ Gets the corner points of the contour extracted with `findPaperContour`.
 
 ## Use on NodeJS
 
-NodeJS does not have elements like `HTMLCanvasElement` or `HTMLImageElement`. As such, we simulate this with the [`canvas` package](https://www.npmjs.com/package/canvas).
+NodeJS does not have elements like `HTMLCanvasElement` or `HTMLImageElement`. As such, we simulate this with the [`canvas` package](https://www.npmjs.com/package/canvas). *Don't worry* - it's just as easy!
 
 To read an image from a path, you should use the `loadImage` method from the `canvas` library:
 
