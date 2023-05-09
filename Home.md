@@ -149,3 +149,20 @@ scanner.loadOpenCV(function(cv){
 Do note, however, that the loading operation can take some time. This is normal.
 
 More example uses can be seen in the test script. For instance, to write the result canvas to a file, see [this line](https://github.com/ColonelParrot/jscanify/blob/master/test/tests.js#L45).
+
+#### Full NodeJS Example
+
+```js
+import jscanify from 'jscanify'
+import { loadImage } from 'canvas'
+import { writeFileSync } from 'fs';
+
+const IMAGE_PATH = '/path/to/raw/image.png'
+loadImage(IMAGE_PATH).then((image) => {
+    const scanner = new jscanify()
+    scanner.loadOpenCV(function(cv){
+        const highlighted = scanner.highlightPaper(image)
+        writeFileSync('.../output/highlighted.jpg', highlighted.toBuffer("image/jpeg"))
+    })
+})
+```
