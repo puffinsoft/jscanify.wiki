@@ -38,9 +38,8 @@ const scanner = new jscanify();
 const paperWidth = 500;
 const paperHeight = 1000;
 image.onload = function () {
-  scanner.extractPaper(image, paperWidth, paperHeight, (resultCanvas) => {
-    document.body.appendChild(resultCanvas);
-  });
+  const resultCanvas = scanner.extractPaper(image, paperWidth, paperHeight);
+  document.body.appendChild(resultCanvas);
 };
 ```
 
@@ -76,7 +75,7 @@ navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
 
 - `findPaperContour(img)` - returns `cv.Mat` - finds the contour of the paper within the image
 - `highlightPaper(image, options)` - returns `HTMLCanvasElement` - highlights the paper detected inside the image
-- `extractPaper(image, resultWidth, resultHeight, onComplete, cornerPoints)` - returns `HTMLCanvasElement` - extracts and undistorts the image detected within the frame
+- `extractPaper(image, resultWidth, resultHeight, cornerPoints?)` - returns `HTMLCanvasElement` - extracts and undistorts the image detected within the frame
 - `getCornerPoints(contour)` - returns `Object` - calculates the corner points of a contour
 
 > **Note**: parameters with name `img`/`image` can be passed anything that OpenCV can process. This means `HTMLImageElement`, `HTMLCanvasElement` and `File`s (from file inputs)
@@ -97,13 +96,15 @@ Highlights the piece of paper within `image`.
 
 **Returns**: `HTMLCanvasElement` containing `image` with the outline draw on it.
 
-### `extractPaper(image, resultWidth, resultHeight, onComplete, cornerPoints?)`
+### `extractPaper(image, resultWidth, resultHeight, cornerPoints?)`
 
 Extracts the piece of paper in `image`.
 
 Undistorts the detected paper and scales it to the properly width (`resultWidth`) and height (`resultHeight`), both in pixels.
 
-`onComplete` is called when this operation is complete. An `HTMLCanvasElement` will be the only passed parameter. The canvas will contain the resulting piece of paper.
+An `HTMLCanvasElement` will be returned. The canvas will contain the resulting piece of paper.
+
+> **Note**: prior to v1.2, `extractPaper` had an `onComplete` callback which received the canvas element as the only parameter.
 
 By default the piece of paper is automatically detected and extracted. However, if automatic detection results are unsatisfactory, custom `cornerPoints` can *optionally* be provided. `cornerPoints` must be in the format:
 
@@ -133,7 +134,7 @@ To read an image from a path, you should use the `loadImage` method from the `ca
 import { loadImage } from 'canvas';
 
 loadImage(path_to_image).then((image) => {
-   scanner.extractPaper(image, width, height, (extracted) => {}) //...
+   const extracted = scanner.extractPaper(image, width, height) //...
    const highlighted = scanner.highlightPaper(image) //...
 })
 ```
