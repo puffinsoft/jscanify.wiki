@@ -73,16 +73,16 @@ navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
 
 ## Core Methods
 
-- `findPaperContour(img)` - returns `cv.Mat` - finds the contour of the paper within the image
+- `findPaperContour(mat)` - returns `cv.Mat` - finds the contour of the paper within the image (of type `cv.Mat`)
 - `highlightPaper(image, options)` - returns `HTMLCanvasElement` - highlights the paper detected inside the image
 - `extractPaper(image, resultWidth, resultHeight, cornerPoints?)` - returns `HTMLCanvasElement` - extracts and undistorts the image detected within the frame
 - `getCornerPoints(contour)` - returns `Object` - calculates the corner points of a contour
 
 > **Note**: parameters with name `img`/`image` can be passed anything that OpenCV can process. This means `HTMLImageElement`, `HTMLCanvasElement` and `File`s (from file inputs)
 
-### `findPaperContour(img)`
+### `findPaperContour(mat)`
 
-Finds the contour of the paper within `img`.
+Finds the contour of the paper within `img`. `img` is of type `cv.Mat`.
 
 **Returns**: `cv.Mat` containing the contour. This value should be passed to `getCornerPoints` to get the corner points of the contour
 
