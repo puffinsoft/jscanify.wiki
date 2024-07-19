@@ -12,7 +12,7 @@ cdn:
 ```html
 <script src="https://docs.opencv.org/4.7.0/opencv.js" async></script>
 <!-- warning: loading OpenCV can take some time. Load asynchronously -->
-<script src="https://cdn.jsdelivr.net/gh/puffinsoft/jscanify@master/src/jscanify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/ColonelParrot/jscanify@master/src/jscanify.min.js"></script>
 ```
 
 ## Snippets
