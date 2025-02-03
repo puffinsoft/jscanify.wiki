@@ -75,7 +75,7 @@ navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
 
 - `findPaperContour(mat)` - returns `cv.Mat` - finds the contour of the paper within the image (of type `cv.Mat`)
 - `highlightPaper(image, options)` - returns `HTMLCanvasElement` - highlights the paper detected inside the image
-- `extractPaper(image, resultWidth, resultHeight, cornerPoints?)` - returns `HTMLCanvasElement` - extracts and undistorts the image detected within the frame
+- `extractPaper(image, resultWidth, resultHeight, cornerPoints?)` - returns `HTMLCanvasElement` or `null` - extracts and undistorts the image detected within the frame
 - `getCornerPoints(contour)` - returns `Object` - calculates the corner points of a contour
 
 > **Note**: parameters with name `img`/`image` can be passed anything that OpenCV can process. This means `HTMLImageElement`, `HTMLCanvasElement` and `File`s (from file inputs)
@@ -102,7 +102,7 @@ Extracts the piece of paper in `image`.
 
 Undistorts the detected paper and scales it to the properly width (`resultWidth`) and height (`resultHeight`), both in pixels.
 
-An `HTMLCanvasElement` will be returned. The canvas will contain the resulting piece of paper.
+An `HTMLCanvasElement` will be returned. The canvas will contain the resulting piece of paper. If no paper is detected, `null` is returned.
 
 > **Note**: prior to v1.2, `extractPaper` had an `onComplete` callback which received the canvas element as the only parameter.
 
