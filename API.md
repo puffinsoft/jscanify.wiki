@@ -3,7 +3,7 @@ These are the methods offered by the *jscanify* API.
 This reference gives you a better understanding of the library's capabilities.
 
 > [!TIP]
-> any parameter of type `jscanifyImage` is a value that `cv.imread` can process. This includes `HTMLImageElement`s, `HTMLCanvasElement`s and `File`s.
+> any parameter of type `jscanifyImage` is a value that `cv.imread` can process. This includes the `HTMLImageElement`, `HTMLCanvasElement` and `File`.
 
 ## Core Methods
 
