@@ -31,9 +31,14 @@ window.addEventListener("load", function(){
 const scanner = new jscanify();
 image.onload = function () {
   const highlightedCanvas = scanner.highlightPaper(image);
+  // returns a canvas, which we add to DOM
   document.body.appendChild(highlightedCanvas);
 };
 ```
+
+> [!TIP]
+> here we pass an `img` to *jscanify* to process. You can also pass a `canvas` or `File`.
+
 
 ### Extract Paper
 
@@ -43,6 +48,62 @@ const paperWidth = 500;
 const paperHeight = 1000;
 image.onload = function () {
   const resultCanvas = scanner.extractPaper(image, paperWidth, paperHeight);
+  // returns a canvas, which we add to DOM
+  document.body.appendChild(resultCanvas);
+};
+```
+
+### Extract corner points
+
+```js
+const scanner = new jscanify();
+// IMPORTANT: parse with imread() before passing in. This step is not required for other methods.
+image.onload = function () {
+    const contour = scanner.findPaperContour(cv.imread(image));
+    const cornerPoints = scanner.getCornerPoints(contour);
+    console.log(cornerPoints)
+}
+```
+
+Result:
+
+```js
+{
+    "topLeftCorner": {
+        "x": //...,
+        "y": //...
+    },
+    "topRightCorner": {
+        "x": //...,
+        "y": //...
+    },
+    "bottomLeftCorner": {
+        "x": //...,
+        "y": //...
+    },
+    "bottomRightCorner": {
+        "x": //...,
+        "y": //...
+    }
+}
+```
+
+### Using custom corner points
+
+```js
+const cornerPoints = {
+    "topLeftCorner:": //...,
+    "topRightCorner": //...,
+    "bottomLeftCorner": //...,
+    "bottomRightCorner": //...
+}
+
+const scanner = new jscanify();
+const paperWidth = 500;
+const paperHeight = 1000;
+image.onload = function () {
+  const resultCanvas = scanner.extractPaper(image, paperWidth, paperHeight, cornerPoints);
+  // returns a canvas, which we add to DOM
   document.body.appendChild(resultCanvas);
 };
 ```
