@@ -20,15 +20,6 @@ We recommend jsDelivr, although [cdnjs](https://cdnjs.com/libraries/jscanify) is
 <script src="https://cdn.jsdelivr.net/gh/ColonelParrot/jscanify@master/src/jscanify.min.js"></script>
 ```
 
-OpenCV.js can take some time to load. Therefore, we recommend you wrap your *jscanify* code in a `load` event listener, like so:
-
-```js
-window.addEventListener("load", function(){
-    const scanner = new jscanify();
-    // your jscanify code here...
-})
-```
-
 <hr />
 
 **Next step**: [getting started](https://github.com/puffinsoft/jscanify/wiki/Getting-started)
