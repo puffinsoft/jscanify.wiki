@@ -69,22 +69,10 @@ Result:
 
 ```js
 {
-    "topLeftCorner": {
-        "x": //...,
-        "y": //...
-    },
-    "topRightCorner": {
-        "x": //...,
-        "y": //...
-    },
-    "bottomLeftCorner": {
-        "x": //...,
-        "y": //...
-    },
-    "bottomRightCorner": {
-        "x": //...,
-        "y": //...
-    }
+    topLeftCorner: { x: ..., y: ... },
+    topRightCorner: { x: ..., y: ... },
+    bottomLeftCorner: { x: ..., y: ... },
+    bottomRightCorner: { x: ..., y: ... },
 }
 ```
 
@@ -92,10 +80,10 @@ Result:
 
 ```js
 const cornerPoints = {
-    "topLeftCorner:": //...,
-    "topRightCorner": //...,
-    "bottomLeftCorner": //...,
-    "bottomRightCorner": //...
+    topLeftCorner: { x: ..., y: ... },
+    topRightCorner: { x: ..., y: ... },
+    bottomLeftCorner: { x: ..., y: ... },
+    bottomRightCorner: { x: ..., y: ... },
 }
 
 const scanner = new jscanify();
