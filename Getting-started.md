@@ -27,8 +27,9 @@ scanner.loadOpenCV(function(cv){
     scanner.extractPaper() //...
 })
 ```
-Do note, however, that the loading operation can take some time. This is normal.
 
+> [!TIP]
+> `loadOpenCV` is a **synchronous**, **blocking** method. It may take a few seconds to finish. This is normal.
 
 NodeJS does not have elements like `HTMLCanvasElement` or `HTMLImageElement`. As such, we simulate this with the [`canvas` package](https://www.npmjs.com/package/canvas). *Don't worry* - it's just as easy!
 
