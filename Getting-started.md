@@ -4,7 +4,7 @@ Initialize the scanner:
 const scanner = new jscanify();
 ```
 
-### Loading OpenCV
+## Loading OpenCV
 
 **For the web**:
 
@@ -19,7 +19,7 @@ window.addEventListener("load", function(){
 
 **For Node.js**: See [#use-on-nodejs](https://github.com/puffinsoft/jscanify/wiki/Getting-started#use-on-nodejs)
 
-
+## Examples
 
 ### Highlight Paper in Image
 
@@ -75,7 +75,7 @@ navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
 });
 ```
 
-### Use on Node.js
+## Use on Node.js
 
 **Important!** You will come across multiple confusing errors if you forget this: OpenCV must be loaded before any method is called. *jscanify* handles this natively. You must call `loadOpenCV`:
 
