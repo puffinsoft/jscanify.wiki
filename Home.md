@@ -6,4 +6,4 @@
 
 <h3 align="center">Quick links:</h3>
 
-<p align="center"><a href="https://github.com/puffinsoft/jscanify/wiki/Importing">importing</a> · quick tutorial · core API</p>
+<p align="center"><a href="https://github.com/puffinsoft/jscanify/wiki/Importing">importing</a> · getting started · core API</p>
