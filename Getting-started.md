@@ -17,34 +17,9 @@ window.addEventListener("load", function(){
 })
 ```
 
-**For Node.js**:
+**For Node.js**: See 
 
-**Important!** You will come across multiple confusing errors if you forget this: OpenCV must be loaded before any method is called. jscanify handles this natively. You must call `loadOpenCV`:
 
-```js
-const scanner = new jscanify()
-scanner.loadOpenCV(function(cv){
-    scanner.extractPaper() //...
-})
-```
-
-> [!TIP]
-> `loadOpenCV` is a **synchronous**, **blocking** method. It may take a few seconds to finish. This is normal.
-
-NodeJS does not have elements like `HTMLCanvasElement` or `HTMLImageElement`. As such, we simulate this with the [`canvas` package](https://www.npmjs.com/package/canvas). *Don't worry* - it's just as easy!
-
-To read an image from a path, you should use the `loadImage` method from the `canvas` library:
-
-```js
-import { loadImage } from 'canvas';
-
-loadImage(path_to_image).then((image) => {
-   const extracted = scanner.extractPaper(image, width, height) //...
-   const highlighted = scanner.highlightPaper(image) //...
-})
-```
-
-More example uses can be seen in the test script. For instance, to write the result canvas to a file, see [this line](https://github.com/ColonelParrot/jscanify/blob/master/test/tests.js#L45).
 
 ### Highlight Paper in Image
 
@@ -99,3 +74,39 @@ navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
   };
 });
 ```
+
+### Use on Node.js
+
+**Important!** You will come across multiple confusing errors if you forget this: OpenCV must be loaded before any method is called. *jscanify* handles this natively. You must call `loadOpenCV`:
+
+```js
+const scanner = new jscanify()
+scanner.loadOpenCV(function(cv){
+    // scanner methods are safe to use now...
+    scanner.extractPaper()
+    scanner.highlightPaper() 
+    // etc,.
+})
+```
+
+> [!TIP]
+> `loadOpenCV` is a **synchronous**, **blocking** method. It may take a few seconds to finish. This is normal.
+
+NodeJS does not have elements like `HTMLCanvasElement` or `HTMLImageElement`. As such, we simulate this with the [`canvas` package](https://www.npmjs.com/package/canvas). *Don't worry* - it's just as easy!
+
+To read an image from a path, you should use the `loadImage` method from the `canvas` library:
+
+```js
+import { loadImage } from 'canvas';
+
+loadImage(path_to_image).then((image) => {
+   const extracted = scanner.extractPaper(image, width, height) //...
+   const highlighted = scanner.highlightPaper(image) //...
+})
+```
+
+More example uses can be seen in the test script. For instance, to write the result canvas to a file, see [this line](https://github.com/ColonelParrot/jscanify/blob/master/test/tests.js#L45).
+
+<hr />
+
+**Next step**: [API](https://github.com/puffinsoft/jscanify/wiki/API)
