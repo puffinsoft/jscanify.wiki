@@ -8,11 +8,11 @@ import jscanify from 'jscanify'
 ```
 
 > [!NOTE]  
-> Using *jscanify* in Node.js requires one extra step. See [wiki: quick tutorial]() for more information.
+> Using *jscanify* in Node.js requires one extra step. See [wiki: getting started]() for more information.
 
 ### cdn
 
-We recommend jsDelivr. [cdnjs](https://cdnjs.com/libraries/jscanify) is also an option, but is updated less frequently.
+We recommend jsDelivr, although [cdnjs](https://cdnjs.com/libraries/jscanify) is also an option.
 
 ```html
 <script src="https://docs.opencv.org/4.7.0/opencv.js" async></script>
@@ -28,3 +28,7 @@ window.addEventListener("load", function(){
     // your jscanify code here...
 })
 ```
+
+<hr />
+
+**Next step**: [getting started]()
