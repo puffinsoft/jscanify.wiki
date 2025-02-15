@@ -8,7 +8,7 @@ import jscanify from 'jscanify'
 ```
 
 > [!NOTE]  
-> Using *jscanify* in Node.js requires one extra step. See [wiki: getting started]() for more information.
+> Using *jscanify* in Node.js requires one extra step. See [wiki: getting started](https://github.com/puffinsoft/jscanify/wiki/Getting-started) for more information.
 
 ### cdn
 
@@ -31,4 +31,4 @@ window.addEventListener("load", function(){
 
 <hr />
 
-**Next step**: [getting started]()
+**Next step**: [getting started](https://github.com/puffinsoft/jscanify/wiki/Getting-started)
