@@ -17,7 +17,7 @@ window.addEventListener("load", function(){
 })
 ```
 
-**For Node.js**: See 
+**For Node.js**: See [#use-on-nodejs](https://github.com/puffinsoft/jscanify/wiki/Getting-started#use-on-nodejs)
 
 
 
