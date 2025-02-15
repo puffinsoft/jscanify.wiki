@@ -4,6 +4,6 @@
 
 <hr/>
 
-<h3 align="center">Navigation</h3>
+<h3 align="center">Quick links</h3>
 
 <p align="center"><a href="https://github.com/puffinsoft/jscanify/wiki/Importing">importing</a> · <a href="https://github.com/puffinsoft/jscanify/wiki/Getting-started">getting started</a> · <a href="https://github.com/puffinsoft/jscanify/wiki/API">API</a></p>
