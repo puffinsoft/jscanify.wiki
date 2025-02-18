@@ -139,7 +139,7 @@ scanner.loadOpenCV(function(cv){
 ```
 
 > [!TIP]
-> `loadOpenCV` is a **synchronous**, **blocking** method. It may take a few seconds to finish. This is normal.
+> `loadOpenCV` is an **asynchronous**, **non-blocking** method. It may take a few seconds to finish. This is normal.
 
 NodeJS does not have elements like `HTMLCanvasElement` or `HTMLImageElement`. As such, we simulate this with the [`canvas` package](https://www.npmjs.com/package/canvas). *Don't worry* - it's just as easy!
 
